@@ -1,5 +1,5 @@
-#La carpeta base sempre és la mateixa per a tots els fitxers, així que si volem importar WPoint i VPoint, encara que aquest fitxer  
-#estigui a la mateixa carpeta que WPoint i VPoint, hem d'indicar que està a la subcarpeta worldview
+﻿#La carpeta base sempre Ă©s la mateixa per a tots els fitxers, aixĂ­ que si volem importar WPoint i VPoint, encara que aquest fitxer  
+#estigui a la mateixa carpeta que WPoint i VPoint, hem d'indicar que estĂ  a la subcarpeta worldview
 from worldview.WPoint import *
 from worldview.VPoint import *
 
@@ -7,8 +7,8 @@ from worldview.VPoint import *
 
 class WorldView:
     """
-    Classe que gestiona la finestra de Pantalla (VX/VY) i la finestra del Món (WX/WY), 
-    amb mètodes per transformar punts entre tots dos sistemes de coordenades.
+    Classe que gestiona la finestra de Pantalla (VX/VY) i la finestra del Main (WX/WY), 
+    amb metodes per transformar punts entre tots dos sistemes de coordenades.
     """
 
     #Constructor que rep 2 WPoint i 2 VPoint
@@ -26,11 +26,11 @@ class WorldView:
 
     # --- Transformacions -------------------
 
-    #Transfromada Word to View  (món a pantalla)
+    #Transfromada Word to View  (mon a pantalla)
     def worldToView(self, Wp: WPoint) -> VPoint:
         wy = self.wMax.y - Wp.y
        
-        # Evitar divisions per zero si el món/finestra té mida 0
+        # Evitar divisions per zero si el mĂłn/finestra tĂ© mida 0
         scale_x = (self.vMax.x - self.vMin.x) / (self.wMax.x - self.wMin.x) if (self.wMax.x - self.wMin.x) != 0 else 0.0
         scale_y = (self.vMax.y - self.vMin.y) / (self.wMax.y - self.wMin.y) if (self.wMax.y - self.wMin.y) != 0 else 0.0
 
@@ -42,7 +42,7 @@ class WorldView:
     def worldToViewXY(self, x: float, y: float) -> VPoint:      
         return self.worldToView(WPoint(x, y))
 
-    #Transfromada View to World (pantalla a món)
+    #Transfromada View to World (pantalla a mĂłn)
     def viewToWorld(self, Vp: VPoint) -> WPoint:
         vy = self.vMax.y - Vp.y
 
@@ -58,7 +58,7 @@ class WorldView:
     def viewToWorldXY(self, x: int, y: int) -> WPoint:
         return self.viewToWorld(VPoint(x, y))
     
-    #Permet desplaçar la finestra del World (món)
+    #Permet desplasar la finestra del World (mon)
     def translateWindow(self,dx,dy):
         self.wMin.x+=dx
         self.wMax.x+=dx

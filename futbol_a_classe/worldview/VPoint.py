@@ -1,5 +1,5 @@
 
-class VPoint:   #x,y són enters, ja que són pixels de pantalla
+class VPoint:   #x,y son enters, ja que son pixels de pantalla
     def __init__(self,x,y):
         self.x=x
         self.y=y
