@@ -5,16 +5,15 @@ from worldview.VPoint import *
 from worldview.WorldView import *
 import tkinter as tk
 from Camp import *
-import Entitat
+from Entitat import *
 from math import pi, cos, sin
 import json
 import keyboard 
 from random import random
+import time
 
 f=open("parametres.json", "r", encoding="utf-8")
 params = json.load(f)
-print(params)
-
 
 
 #Definim les dimensions de la finestra del mon
@@ -33,5 +32,28 @@ w.pack()
 wv=WorldView(wmin,wmax,vmin,vmax)
 
 camp = Camp(params["camp"])
-camp.pinta(w,wv)
-w.mainloop()
+
+jugadors_1 = [Jugador_1(30,40, color = params["equips"]["equip1"]["color"])]
+entitat = Jugador_2(80,30, vx=1, vy=2, color = params["equips"]["equip2"]["color"])
+porter1 = Porter()
+
+
+while True:
+
+    w.delete("all")
+    
+    camp.pinta(w,wv)
+
+    #creem els jugadors
+
+    
+    jugadors_1[0].pinta(w,wv)
+
+    
+    porter1.pinta(w,wv)
+
+    entitat.mou(0.1)
+    entitat.pinta(w, wv)
+
+    w.update()
+    time.sleep(0.1)

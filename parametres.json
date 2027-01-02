@@ -4,9 +4,9 @@
     "alçada":68,
     "coeficient_fregament":0.35,
     "radi_centre":10,
-    "area_gran":{"amplada":20,"alçada":45},
+    "area_gran":{"amplada":25,"alçada":40},
     "area_petita":{"amplada":12,"alçada":20},
-    "porteria":{"amplada":10,"alçada":15}
+    "porteria":{"amplada":5,"alçada":15}
 },
  "zoom":[100,150],
  "radi_pilota":1,
@@ -14,7 +14,7 @@
     "num_jugadors":6,
     "radi_jugador":3,
     "equip1":{"color":"red","ataca_a_porteria":128},
-    "equip2":{"color":"green","ataca_a_porteria":3}
+    "equip2":{"color":"blue","ataca_a_porteria":3}
     }
 }
 

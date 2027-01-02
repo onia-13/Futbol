@@ -18,3 +18,9 @@ class WPoint:
 
     def __add__(self, other):
         return WPoint(self.x + other.x, self.y + other.y) #sumo un punt (self) i un vector (other) i em torna el punt traslladat
+
+    def __mul__(self, escalar):
+        return WPoint(self.x * escalar, self.y * escalar)
+    
+    def __rmul__(self, escalar):
+            return WPoint(self.x * escalar, self.y * escalar)
