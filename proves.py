@@ -32,6 +32,6 @@ w.pack()
 
 wv=WorldView(wmin,wmax,vmin,vmax)
 
-camp = Camp()
+camp = Camp(params["camp"])
 camp.pinta(w,wv)
 w.mainloop()
